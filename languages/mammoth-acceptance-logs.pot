@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MammothWP Acceptance Logs 1.0.0\n"
+"Project-Id-Version: MammothWP Acceptance Logs 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mammoth-acceptance-logs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: mammoth-acceptance-logs.php
-msgid "https://mammothwp.com/plugins/mammothwp-acceptance-logs/"
+msgid "https://mammothwp.com/plugins/mammoth-acceptance-logs/"
 msgstr ""
 
 #. Description of the plugin
@@ -996,7 +996,7 @@ msgstr ""
 msgid "Type the plugin name exactly to confirm deleting the evidence."
 msgstr ""
 
-#: src/Versioning/VersionArchivist.php:77
+#: src/Versioning/VersionArchivist.php:86
 msgid "Recorded automatically: the terms source changed outside the settings screen."
 msgstr ""
 

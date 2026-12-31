@@ -2,9 +2,9 @@
 Contributors: mammothwp
 Tags: terms, acceptance, audit-log, gdpr, compliance
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,10 +167,17 @@ Yes: REST (`mmwp/v1/terms/...`), WP-CLI (`wp mmwp terms ...`) and the Abilities 
 
 == Changelog ==
 
+= 1.0.1 =
+* Fixed: saving new terms on the settings screen now keeps your summary of changes and effective date, and the popup shows them. Previously they were replaced by an automatic note.
+* Tested up to WordPress 7.2.
+
 = 1.0.0 =
 * First release on wordpress.org. See CHANGELOG.md for the full history.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes saving new terms: your summary of changes and effective date are now kept instead of being replaced by an automatic note.
 
 = 1.0.0 =
 First public release. Installs coming from earlier internal builds are migrated automatically on first load.

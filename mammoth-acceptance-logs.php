@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       MammothWP Acceptance Logs
- * Plugin URI:        https://mammothwp.com/plugins/mammothwp-acceptance-logs/
+ * Plugin URI:        https://mammothwp.com/plugins/mammoth-acceptance-logs/
  * Description:       Records that your logged-in users accepted your terms. Versioned, role-scoped, tamper-evident acceptance logs with a permanent archive of every version.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            Mammoth WP
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the text domain.
  */
 define( 'MMWP_ACCEPTANCE_LOGS_SLUG', 'mammoth-acceptance-logs' );
-define( 'MMWP_ACCEPTANCE_LOGS_VERSION', '1.0.0' );
+define( 'MMWP_ACCEPTANCE_LOGS_VERSION', '1.0.1' );
 define( 'MMWP_ACCEPTANCE_LOGS_FILE', __FILE__ );
 define( 'MMWP_ACCEPTANCE_LOGS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MMWP_ACCEPTANCE_LOGS_URL', plugin_dir_url( __FILE__ ) );

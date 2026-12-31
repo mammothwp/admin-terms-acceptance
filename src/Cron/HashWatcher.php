@@ -14,8 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Daily safety net for content sources that can change without going
  * through the settings page — a filtered-in JSON file edited directly on
  * disk, a legal CMS reached via `mmwp_terms_content_source`, etc. The
- * settings page itself already refreshes the hash synchronously on save;
- * this catches everything else within 24 hours.
+ * settings page archives its own saves synchronously (with the admin's
+ * summary and date) and settles the hash itself; this catches everything
+ * else within 24 hours and archives it as source=filter.
  */
 final class HashWatcher {
 

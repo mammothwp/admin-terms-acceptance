@@ -1,0 +1,836 @@
+{
+    "abilities": [
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::active_version",
+            "category": "mmwp-acceptance-logs",
+            "description": "Returns the terms version users must currently have accepted.",
+            "input_schema": {
+                "default": [],
+                "properties": [],
+                "type": "object"
+            },
+            "label": "Show the active terms version",
+            "meta": {
+                "annotations": {
+                    "destructive": false,
+                    "idempotent": true,
+                    "readonly": true
+                },
+                "mcp": {
+                    "public": true,
+                    "type": "tool"
+                },
+                "public": false,
+                "show_in_rest": true
+            },
+            "name": "mmwp-acceptance-logs/get-active-version",
+            "output_schema": null,
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "edit_posts",
+                "public": false
+            },
+            "pro": false
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::get_version",
+            "category": "mmwp-acceptance-logs",
+            "description": "Returns one archived terms version, including its full text.",
+            "input_schema": {
+                "default": [],
+                "properties": {
+                    "id": {
+                        "description": "Version ID.",
+                        "minimum": 1,
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id"
+                ],
+                "type": "object"
+            },
+            "label": "Get one archived terms version",
+            "meta": {
+                "annotations": {
+                    "destructive": false,
+                    "idempotent": true,
+                    "readonly": true
+                },
+                "mcp": {
+                    "public": true,
+                    "type": "tool"
+                },
+                "public": false,
+                "show_in_rest": true
+            },
+            "name": "mmwp-acceptance-logs/get-version",
+            "output_schema": null,
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "edit_posts",
+                "public": false
+            },
+            "pro": false
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::list_acceptances",
+            "category": "mmwp-acceptance-logs",
+            "description": "Read-only, redacted export of the acceptance log. Restricted to the plugin managers.",
+            "input_schema": {
+                "default": [],
+                "properties": {
+                    "date_from": {
+                        "description": "First day, Y-m-d (UTC).",
+                        "maxLength": 10,
+                        "type": "string"
+                    },
+                    "date_to": {
+                        "description": "Last day, Y-m-d (UTC).",
+                        "maxLength": 10,
+                        "type": "string"
+                    },
+                    "limit": {
+                        "default": 50,
+                        "description": "Rows to return.",
+                        "maximum": 500,
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "offset": {
+                        "default": 0,
+                        "description": "Rows to skip.",
+                        "minimum": 0,
+                        "type": "integer"
+                    },
+                    "user_id": {
+                        "default": 0,
+                        "description": "Only this user. 0 for everyone.",
+                        "minimum": 0,
+                        "type": "integer"
+                    },
+                    "version_id": {
+                        "default": 0,
+                        "description": "Only this terms version. 0 for all.",
+                        "minimum": 0,
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "label": "List acceptance log entries",
+            "meta": {
+                "annotations": {
+                    "destructive": false,
+                    "idempotent": true,
+                    "readonly": true
+                },
+                "mcp": {
+                    "public": true,
+                    "type": "tool"
+                },
+                "public": false,
+                "show_in_rest": true
+            },
+            "name": "mmwp-acceptance-logs/list-acceptances",
+            "output_schema": null,
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": null,
+                "public": false
+            },
+            "pro": false
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::list_versions",
+            "category": "mmwp-acceptance-logs",
+            "description": "Lists every archived terms version, newest first.",
+            "input_schema": {
+                "default": [],
+                "properties": {
+                    "limit": {
+                        "default": 20,
+                        "description": "Rows to return.",
+                        "maximum": 100,
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "offset": {
+                        "default": 0,
+                        "description": "Rows to skip.",
+                        "minimum": 0,
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "label": "List archived terms versions",
+            "meta": {
+                "annotations": {
+                    "destructive": false,
+                    "idempotent": true,
+                    "readonly": true
+                },
+                "mcp": {
+                    "public": true,
+                    "type": "tool"
+                },
+                "public": false,
+                "show_in_rest": true
+            },
+            "name": "mmwp-acceptance-logs/list-versions",
+            "output_schema": null,
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "edit_posts",
+                "public": false
+            },
+            "pro": false
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::publish_version",
+            "category": "mmwp-acceptance-logs",
+            "description": "Publishes the text as the active version. Everyone in scope is asked to accept it again.",
+            "input_schema": {
+                "default": [],
+                "properties": {
+                    "change_summary": {
+                        "description": "Shown to returning users above the terms.",
+                        "type": "string"
+                    },
+                    "content": {
+                        "description": "The terms text. HTML is filtered through wp_kses_post().",
+                        "type": "string"
+                    },
+                    "effective_date": {
+                        "description": "Effective date, Y-m-d.",
+                        "maxLength": 10,
+                        "type": "string"
+                    },
+                    "only_if_changed": {
+                        "default": false,
+                        "description": "Do nothing if the text matches the active version.",
+                        "type": "boolean"
+                    },
+                    "version_number": {
+                        "description": "Human version number, e.g. 2.1. Derived if omitted.",
+                        "maxLength": 32,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "content"
+                ],
+                "type": "object"
+            },
+            "label": "Publish a new terms version",
+            "meta": {
+                "annotations": {
+                    "destructive": false,
+                    "idempotent": false,
+                    "readonly": false
+                },
+                "mcp": {
+                    "public": true,
+                    "type": "tool"
+                },
+                "public": false,
+                "show_in_rest": true
+            },
+            "name": "mmwp-acceptance-logs/publish-version",
+            "output_schema": null,
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "manage_options",
+                "public": false
+            },
+            "pro": false
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::refresh_content",
+            "category": "mmwp-acceptance-logs",
+            "description": "Re-reads the terms content source now instead of waiting for the daily check, and publishes a new version if it changed.",
+            "input_schema": {
+                "default": [],
+                "properties": [],
+                "type": "object"
+            },
+            "label": "Re-read the terms content source",
+            "meta": {
+                "annotations": {
+                    "destructive": false,
+                    "idempotent": false,
+                    "readonly": false
+                },
+                "mcp": {
+                    "public": true,
+                    "type": "tool"
+                },
+                "public": false,
+                "show_in_rest": true
+            },
+            "name": "mmwp-acceptance-logs/refresh-content",
+            "output_schema": null,
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "manage_options",
+                "public": false
+            },
+            "pro": false
+        }
+    ],
+    "cli": [
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::list_acceptances",
+            "command": "mmwp terms acceptances",
+            "longdesc": "## OPTIONS\n\n[--user-id=<user-id>]\n: Only this user. 0 for everyone.\n\n[--version-id=<version-id>]\n: Only this terms version. 0 for all.\n\n[--date-from=<date-from>]\n: First day, Y-m-d (UTC).\n\n[--date-to=<date-to>]\n: Last day, Y-m-d (UTC).\n\n[--limit=<limit>]\n: Rows to return.\n\n[--offset=<offset>]\n: Rows to skip.\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\nRead-only, redacted export of the acceptance log. Restricted to the plugin managers.\n\n## OPTIONS\n\n[--user-id=<user-id>]\n: Only this user. 0 for everyone.\n\n[--version-id=<version-id>]\n: Only this terms version. 0 for all.\n\n[--date-from=<date-from>]\n: First day, Y-m-d (UTC).\n\n[--date-to=<date-to>]\n: Last day, Y-m-d (UTC).\n\n[--limit=<limit>]\n: Rows to return.\n\n[--offset=<offset>]\n: Rows to skip.\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "List acceptance log entries",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "Only this user. 0 for everyone.",
+                    "name": "user-id",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Only this terms version. 0 for all.",
+                    "name": "version-id",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "First day, Y-m-d (UTC).",
+                    "name": "date-from",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Last day, Y-m-d (UTC).",
+                    "name": "date-to",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Rows to return.",
+                    "name": "limit",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Rows to skip.",
+                    "name": "offset",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                }
+            ]
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::active_version",
+            "command": "mmwp terms get",
+            "longdesc": "## OPTIONS\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\nReturns the terms version users must currently have accepted.\n\n## OPTIONS\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "Show the active terms version",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                }
+            ]
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::list_versions",
+            "command": "mmwp terms list",
+            "longdesc": "## OPTIONS\n\n[--limit=<limit>]\n: Rows to return.\n\n[--offset=<offset>]\n: Rows to skip.\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\nLists every archived terms version, newest first.\n\n## OPTIONS\n\n[--limit=<limit>]\n: Rows to return.\n\n[--offset=<offset>]\n: Rows to skip.\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "List archived terms versions",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "Rows to return.",
+                    "name": "limit",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Rows to skip.",
+                    "name": "offset",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                }
+            ]
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::publish_version",
+            "command": "mmwp terms publish",
+            "longdesc": "## OPTIONS\n\n--content=<content>\n: The terms text. HTML is filtered through wp_kses_post().\n\n[--version-number=<version-number>]\n: Human version number, e.g. 2.1. Derived if omitted.\n\n[--effective-date=<effective-date>]\n: Effective date, Y-m-d.\n\n[--change-summary=<change-summary>]\n: Shown to returning users above the terms.\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\n[--only-if-changed]\n: Do nothing if the text matches the active version.\n\nPublishes the text as the active version. Everyone in scope is asked to accept it again.\n\n## OPTIONS\n\n--content=<content>\n: The terms text. HTML is filtered through wp_kses_post().\n\n[--version-number=<version-number>]\n: Human version number, e.g. 2.1. Derived if omitted.\n\n[--effective-date=<effective-date>]\n: Effective date, Y-m-d.\n\n[--change-summary=<change-summary>]\n: Shown to returning users above the terms.\n\n[--only-if-changed]\n: Do nothing if the text matches the active version.\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "Publish a new terms version",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "The terms text. HTML is filtered through wp_kses_post().",
+                    "name": "content",
+                    "optional": false,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Human version number, e.g. 2.1. Derived if omitted.",
+                    "name": "version-number",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Effective date, Y-m-d.",
+                    "name": "effective-date",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Shown to returning users above the terms.",
+                    "name": "change-summary",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Do nothing if the text matches the active version.",
+                    "name": "only-if-changed",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "flag"
+                }
+            ]
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::purge_evidence",
+            "command": "mmwp terms purge",
+            "longdesc": "## OPTIONS\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\n[--dry-run]\n: Report only, even with --force.\n\n[--force]\n: Actually delete. Irreversible.\n\nWithout --force this only reports what exists. With --force it drops the log, the version archive and the audit events.\n\n## OPTIONS\n\n[--dry-run]\n: Report only, even with --force.\n\n[--force]\n: Actually delete. Irreversible.\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "Report or permanently delete all acceptance evidence",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                },
+                {
+                    "default": null,
+                    "description": "Report only, even with --force.",
+                    "name": "dry-run",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "flag"
+                },
+                {
+                    "default": null,
+                    "description": "Actually delete. Irreversible.",
+                    "name": "force",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "flag"
+                }
+            ]
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::refresh_content",
+            "command": "mmwp terms refresh",
+            "longdesc": "## OPTIONS\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\nRe-reads the terms content source now instead of waiting for the daily check, and publishes a new version if it changed.\n\n## OPTIONS\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "Re-read the terms content source",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                }
+            ]
+        },
+        {
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::get_version",
+            "command": "mmwp terms show",
+            "longdesc": "## OPTIONS\n\n<id>\n: Version ID.\n\n[--format=<format>]\n: Output format.\n---\noptions:\n  - table\n  - json\n  - csv\n  - yaml\n---\n\nReturns one archived terms version, including its full text.\n\n## OPTIONS\n\n<id>\n: Version ID.\n\n[--format=<table|json|csv|yaml>]\n: Output format.\n\n\n## GLOBAL PARAMETERS\n\n  --path=<path>\n      Path to the WordPress files.\n\n  --url=<url>\n      Pretend request came from given URL. In multisite, this argument is how the target site is specified.\n\n  --ssh=[<scheme>:][<user>@]<host|container>[:<port>][<path>]\n      Perform operation against a remote server over SSH (or a container using scheme of \"docker\", \"docker-compose\", \"docker-compose-run\", \"vagrant\").\n\n  --http=<http>\n      Perform operation against a remote WordPress installation over HTTP.\n\n  --user=<id|login|email>\n      Set the WordPress user.\n\n  --skip-plugins[=<plugins>]\n      Skip loading all plugins, or a comma-separated list of plugins. Note: mu-plugins are still loaded.\n\n  --skip-themes[=<themes>]\n      Skip loading all themes, or a comma-separated list of themes.\n\n  --skip-packages\n      Skip loading all installed packages.\n\n  --require=<path>\n      Load PHP file before running the command (may be used more than once).\n\n  --exec=<php-code>\n      Execute PHP code before running the command (may be used more than once).\n\n  --context=<context>\n      Load WordPress in a given context.\n\n  --[no-]color\n      Whether to colorize the output.\n\n  --debug[=<group>]\n      Show all PHP errors and add verbosity to WP-CLI output. Built-in groups include: bootstrap, commandfactory, and help.\n\n  --prompt[=<assoc>]\n      Prompt the user to enter values for all command arguments, or a subset specified as comma-separated values.\n\n  --quiet\n      Suppress informational messages.\n\n",
+            "pro": false,
+            "shortdesc": "Get one archived terms version",
+            "synopsis": [
+                {
+                    "default": null,
+                    "description": "Version ID.",
+                    "name": "id",
+                    "optional": false,
+                    "options": [],
+                    "repeating": false,
+                    "type": "positional"
+                },
+                {
+                    "default": null,
+                    "description": "Output format.",
+                    "name": "format",
+                    "optional": true,
+                    "options": [],
+                    "repeating": false,
+                    "type": "assoc"
+                }
+            ]
+        }
+    ],
+    "plugin": "mammoth-acceptance-logs",
+    "rest": [
+        {
+            "args": [],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\PublicRestController::get_active",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "__return_true",
+                "capability": null,
+                "public": true
+            },
+            "pro": false,
+            "route": "/mmwp/v1/public/version"
+        },
+        {
+            "args": [
+                {
+                    "default": 0,
+                    "minimum": 0,
+                    "name": "offset",
+                    "required": false,
+                    "type": "integer"
+                },
+                {
+                    "default": 20,
+                    "maximum": 100,
+                    "minimum": 1,
+                    "name": "per_page",
+                    "required": false,
+                    "type": "integer"
+                }
+            ],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\PublicRestController::list_versions",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "__return_true",
+                "capability": null,
+                "public": true
+            },
+            "pro": false,
+            "route": "/mmwp/v1/public/versions"
+        },
+        {
+            "args": [],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\PublicRestController::get_version",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "__return_true",
+                "capability": null,
+                "public": true
+            },
+            "pro": false,
+            "route": "/mmwp/v1/public/versions/(?P<id>\\d+)"
+        },
+        {
+            "args": [
+                {
+                    "description": "First day, Y-m-d (UTC).",
+                    "maxLength": 10,
+                    "name": "date_from",
+                    "required": false,
+                    "type": "string"
+                },
+                {
+                    "description": "Last day, Y-m-d (UTC).",
+                    "maxLength": 10,
+                    "name": "date_to",
+                    "required": false,
+                    "type": "string"
+                },
+                {
+                    "default": 50,
+                    "description": "Rows to return.",
+                    "maximum": 500,
+                    "minimum": 1,
+                    "name": "limit",
+                    "required": false,
+                    "type": "integer"
+                },
+                {
+                    "default": 0,
+                    "description": "Rows to skip.",
+                    "minimum": 0,
+                    "name": "offset",
+                    "required": false,
+                    "type": "integer"
+                },
+                {
+                    "default": 0,
+                    "description": "Only this user. 0 for everyone.",
+                    "minimum": 0,
+                    "name": "user_id",
+                    "required": false,
+                    "type": "integer"
+                },
+                {
+                    "default": 0,
+                    "description": "Only this terms version. 0 for all.",
+                    "minimum": 0,
+                    "name": "version_id",
+                    "required": false,
+                    "type": "integer"
+                }
+            ],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::list_acceptances",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": null,
+                "public": false
+            },
+            "pro": false,
+            "route": "/mmwp/v1/terms/acceptances"
+        },
+        {
+            "args": [],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::refresh_content",
+            "description": "",
+            "method": "POST",
+            "methods": [
+                "POST"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "manage_options",
+                "public": false
+            },
+            "pro": false,
+            "route": "/mmwp/v1/terms/refresh"
+        },
+        {
+            "args": [],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::active_version",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "edit_posts",
+                "public": false
+            },
+            "pro": false,
+            "route": "/mmwp/v1/terms/version"
+        },
+        {
+            "args": [
+                {
+                    "description": "Shown to returning users above the terms.",
+                    "name": "change_summary",
+                    "required": false,
+                    "type": "string"
+                },
+                {
+                    "description": "The terms text. HTML is filtered through wp_kses_post().",
+                    "name": "content",
+                    "required": true,
+                    "type": "string"
+                },
+                {
+                    "description": "Effective date, Y-m-d.",
+                    "maxLength": 10,
+                    "name": "effective_date",
+                    "required": false,
+                    "type": "string"
+                },
+                {
+                    "default": false,
+                    "description": "Do nothing if the text matches the active version.",
+                    "name": "only_if_changed",
+                    "required": false,
+                    "type": "boolean"
+                },
+                {
+                    "description": "Human version number, e.g. 2.1. Derived if omitted.",
+                    "maxLength": 32,
+                    "name": "version_number",
+                    "required": false,
+                    "type": "string"
+                }
+            ],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::publish_version",
+            "description": "",
+            "method": "POST",
+            "methods": [
+                "POST"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "manage_options",
+                "public": false
+            },
+            "pro": false,
+            "route": "/mmwp/v1/terms/version"
+        },
+        {
+            "args": [
+                {
+                    "default": 20,
+                    "description": "Rows to return.",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "name": "limit",
+                    "required": false,
+                    "type": "integer"
+                },
+                {
+                    "default": 0,
+                    "description": "Rows to skip.",
+                    "minimum": 0,
+                    "name": "offset",
+                    "required": false,
+                    "type": "integer"
+                }
+            ],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::list_versions",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "edit_posts",
+                "public": false
+            },
+            "pro": false,
+            "route": "/mmwp/v1/terms/versions"
+        },
+        {
+            "args": [
+                {
+                    "description": "Version ID.",
+                    "minimum": 1,
+                    "name": "id",
+                    "required": true,
+                    "type": "integer"
+                }
+            ],
+            "callback": "MammothWP\\AcceptanceLogs\\Api\\TermsService::get_version",
+            "description": "",
+            "method": "GET",
+            "methods": [
+                "GET"
+            ],
+            "namespace": "mmwp/v1",
+            "permission": {
+                "callback": "MammothWP\\WpKit\\Operation::authorize",
+                "capability": "edit_posts",
+                "public": false
+            },
+            "pro": false,
+            "route": "/mmwp/v1/terms/versions/(?P<id>\\d+)"
+        }
+    ],
+    "schema": 1,
+    "version": "1.0.1"
+}

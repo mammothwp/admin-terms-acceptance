@@ -71,30 +71,80 @@ final class AcceptanceService {
 	}
 
 	/**
+	 * Hashes the live content source without caching or firing anything.
+	 *
+	 * Normalised first, matching Versioning\VersionArchivist — otherwise a
+	 * change is reported every run for any document wp_kses_post alters.
+	 *
+	 * @return string The version hash of the content source as it stands now.
+	 */
+	public function source_hash(): string {
+		return Hasher::hash( ContentSource::normalise( $this->content_source->get_content() ) );
+	}
+
+	/**
 	 * Recomputes the hash from the live content source, updates the cache,
 	 * and fires `mmwp_terms_version_changed` if it moved — which is what
 	 * Versioning\VersionArchivist listens for to archive the new text.
 	 */
 	public function refresh_current_hash(): string {
-		// Normalised first, matching Versioning\VersionArchivist — otherwise
-		// this reports a change every run for any document wp_kses_post alters.
-		$new_hash = Hasher::hash( ContentSource::normalise( $this->content_source->get_content() ) );
+		$new_hash = $this->source_hash();
 		$old_hash = get_option( OptionKeys::CURRENT_HASH, '' );
 
 		update_option( OptionKeys::CURRENT_HASH, $new_hash, false );
 		update_option( OptionKeys::LAST_HASH_CHECK, time(), false );
 
-		if ( is_string( $old_hash ) && '' !== $old_hash && $old_hash !== $new_hash ) {
-			/**
-			 * Fires when the terms content hash changes.
-			 *
-			 * @param string $old_hash
-			 * @param string $new_hash
-			 */
-			do_action( 'mmwp_terms_version_changed', $old_hash, $new_hash );
+		if ( is_string( $old_hash ) && '' !== $old_hash ) {
+			$this->announce_hash_change( $old_hash, $new_hash );
 		}
 
 		return $new_hash;
+	}
+
+	/**
+	 * Settles the cached hash after a settings save has been archived.
+	 *
+	 * The settings page fires `mmwp_terms_content_saved` first, so the
+	 * archivist records the admin's summary and effective date. Only then is
+	 * `mmwp_terms_version_changed` fired, and only when the active version now
+	 * carries the new hash: if archiving failed the cached hash is left alone
+	 * and nothing is announced, so the text is not archived under the
+	 * automatic summary by this request.
+	 *
+	 * @param string $old_hash Cached hash before the save.
+	 * @param string $new_hash Hash of the saved content, from source_hash().
+	 */
+	public function settle_hash_after_settings_save( string $old_hash, string $new_hash ): void {
+		update_option( OptionKeys::LAST_HASH_CHECK, time(), false );
+
+		$active = $this->versions->active();
+
+		if ( null === $active || $active->hash !== $new_hash ) {
+			return;
+		}
+
+		update_option( OptionKeys::CURRENT_HASH, $new_hash, false );
+		$this->announce_hash_change( $old_hash, $new_hash );
+	}
+
+	/**
+	 * Fires `mmwp_terms_version_changed` when the hash actually moved.
+	 *
+	 * @param string $old_hash Previous cached hash; '' means none yet.
+	 * @param string $new_hash Current hash.
+	 */
+	private function announce_hash_change( string $old_hash, string $new_hash ): void {
+		if ( '' === $old_hash || $old_hash === $new_hash ) {
+			return;
+		}
+
+		/**
+		 * Fires when the terms content hash changes.
+		 *
+		 * @param string $old_hash
+		 * @param string $new_hash
+		 */
+		do_action( 'mmwp_terms_version_changed', $old_hash, $new_hash );
 	}
 
 	public function active_version(): ?TermsVersion {

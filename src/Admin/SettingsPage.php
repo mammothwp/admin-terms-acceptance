@@ -156,7 +156,11 @@ final class SettingsPage {
 			)
 		);
 
-		$current_hash = $this->acceptance->refresh_current_hash();
+		// Hashed without firing mmwp_terms_version_changed: that action would
+		// make VersionArchivist archive the text as an automatic pickup before
+		// the admin's summary and date below were recorded.
+		$previous_hash = get_option( OptionKeys::CURRENT_HASH, '' );
+		$current_hash  = $this->acceptance->source_hash();
 
 		/**
 		 * Fires when the settings page is saved.
@@ -173,6 +177,8 @@ final class SettingsPage {
 				'source'         => 'settings',
 			)
 		);
+
+		$this->acceptance->settle_hash_after_settings_save( is_string( $previous_hash ) ? $previous_hash : '', $current_hash );
 
 		$this->redirect_with_notice( $content_changed ? 'published' : 'saved' );
 	}

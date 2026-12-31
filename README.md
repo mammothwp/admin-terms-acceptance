@@ -22,7 +22,7 @@ Screenshots live in [`.wordpress-org/`](.wordpress-org/) (`screenshot-N.png`, re
 
 The wordpress.org listing is pending review. Until it is live, install from
 this repository, as described on
-<https://mammothwp.com/plugins/mammothwp-acceptance-logs/>:
+<https://mammothwp.com/plugins/mammoth-acceptance-logs/>:
 
 1. Download the ZIP of `main` from GitHub (**Code → Download ZIP**).
 2. Unzip it, rename the folder `admin-terms-acceptance-main` to

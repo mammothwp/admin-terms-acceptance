@@ -3,7 +3,7 @@
     "description": "MammothWP Acceptance Logs: versioned, role-scoped, tamper-evident logging that your users accepted your terms.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
-    "homepage": "https://mammothwp.com/plugins/mammothwp-acceptance-logs/",
+    "homepage": "https://mammothwp.com/plugins/mammoth-acceptance-logs/",
     "authors": [
         {
             "name": "Mammoth WP",
@@ -13,13 +13,13 @@
     "require": {
         "php": ">=8.1",
         "dompdf/dompdf": "^3.0",
-        "mammothwp/wp-kit": "dev-main",
-        "mammothwp/support": "dev-main"
+        "mammothwp/wp-kit": "^2.0",
+        "mammothwp/support": "^1.1"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-        "mammothwp/wp-release": "dev-main",
-        "mammothwp/wp-self-test": "dev-main",
+        "mammothwp/wp-release": "^1.1",
+        "mammothwp/wp-self-test": "^2.3.1",
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.0",
@@ -63,6 +63,6 @@
         "email": "info@mammothwp.com",
         "issues": "https://github.com/mammothwp/admin-terms-acceptance/issues",
         "source": "https://github.com/mammothwp/admin-terms-acceptance",
-        "docs": "https://mammothwp.com/plugins/mammothwp-acceptance-logs/"
+        "docs": "https://mammothwp.com/plugins/mammoth-acceptance-logs/"
     }
 }

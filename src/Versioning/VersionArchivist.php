@@ -70,6 +70,15 @@ final class VersionArchivist {
 	 * what changed that nobody wrote.
 	 */
 	public function on_version_changed( string $old_hash, string $new_hash ): void {
+		// Already archived — the settings screen publishes first and then
+		// announces the change. Publishing again could mint a second version
+		// if mmwp_terms_version_meta supplies a number for source=filter.
+		$active = $this->versions->active();
+
+		if ( null !== $active && $active->hash === $new_hash ) {
+			return;
+		}
+
 		$this->publish(
 			$this->content_source->get_content(),
 			array(

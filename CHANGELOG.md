@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 — 2026-12-30
+
+- **`readme.txt` "Tested up to" raised to 7.2** (was 7.1) to clear Plugin Check's `outdated_tested_upto_header`; CI browser tests pass on WordPress 7.2. No other file carries the value. No Version / Stable tag change.
+
+- **Fix: saving the terms on Settings > Terms & Conditions no longer drops the "Summary of changes" and effective date.** The settings save refreshed the hash first, so `mmwp_terms_version_changed` made `VersionArchivist` archive the new text as `source=filter` with the automatic summary before the admin's metadata was recorded. A changed save now archives exactly one version (`source=settings`, typed summary and date); `mmwp_terms_version_changed` still fires once, after archiving, and `VersionArchivist::on_version_changed()` skips text the active version already carries. If archiving the save fails, nothing is archived automatically by that request. Changes arriving through `mmwp_terms_content_source` still archive as `source=filter`. Regression tests in `tests/SettingsSaveVersionTest.php`. No Version / Stable tag change.
+
+- **Generated developer reference adopted.** `mammothwp/wp-self-test` is now `^2.3.1` (require-dev, Packagist; 2.3.0 produced an empty CLI section, pro flags, vendor routes and null capabilities). `docs/reference.json` is generated with `wp mmwp reference` from the built plugin in a real WordPress; the shared `check:reference` CI job diffs against it, loading wp-self-test from `vendor/` through `bin/reference-bootstrap.php` (`MMWP_REFERENCE_REQUIRE`) because the built zip does not ship it. No Version / Stable tag change.
+
+- **Plugin URI / homepage / docs links corrected** to the live product page `https://mammothwp.com/plugins/mammoth-acceptance-logs/` (main file header, `composer.json`, README, `mammothwp-support.json`, `.pot`). The main file header has no core `Tested up to:` (kept only in `readme.txt`). No Version / Stable tag change.
+
+- **CI fix: `mammothwp/*` libraries now come from Packagist stable releases** (`wp-kit ^2.0`, `support ^1.1`, `wp-self-test ^2.2`, `wp-release ^1.1`) instead of `dev-main`; the lock no longer pins commits that 404 on GitHub codeload.
+
+## Earlier unreleased notes (pre-1.0.0 work, shipped with 1.0.0; kept in place)
 
 - Public GitHub copy is now published from release snapshots.
 
